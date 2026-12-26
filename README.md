@@ -45,6 +45,23 @@ YOLO 형식입니다. 박스 하나가 한 줄이고, 값은 공백으로 구분
 0 0.493798 0.507752 0.258915 0.742636
 ```
 
+## 학습
+
+```
+pip install -r requirements.txt
+python train.py          # 모델, learning rate, epoch, early stop을 메뉴에서 고릅니다 (Enter = 추천값)
+python train.py --yes    # 추천값으로 바로 학습
+```
+
+| 항목 | 추천값 | 다른 선택지 |
+|---|---|---|
+| 모델 | yolo11n | yolo11s, yolo11m |
+| learning rate | 0.01 (SGD) | 0.001 (AdamW) |
+| epoch | 100 | 50, 200, 300 |
+| early stop (patience) | 50 | 30, 20, 100, 0(끄기) |
+
+학습 결과는 `runs/` 폴더에 저장되고, 최고 성능 모델은 `runs/<실험 이름>/weights/best.pt`입니다. `이미지/`에 새 클래스 폴더를 추가하면 다음 학습부터 자동으로 포함됩니다. 이때 `이미지/classes.txt`에도 클래스 이름을 추가해야 합니다.
+
 ## 주의
 
 - `*_box.jpg` 파일은 박스를 그려 넣은 확인용 이미지입니다. **학습 데이터에 넣지 마세요.**

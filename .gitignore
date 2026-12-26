@@ -1,2 +1,9 @@
 *.zip
 *_box.jpg
+
+# 학습 결과물 (train.py가 생성)
+runs/
+dataset/
+*.cache
+*.pt
+__pycache__/
